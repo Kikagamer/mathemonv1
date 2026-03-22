@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mathemon – Mathematik-Kampfspiel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Patrick+Hand&family=Special+Elite&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ═══════════ MENU SCREEN ═══════════ -->
+    <div id="menu-screen" class="screen active">
+      <div class="chalk-dust"></div>
+      <div class="menu-credits">Tomas, Pau und Kevin</div>
+      <div class="menu-content">
+        <div class="title-area">
+          <h1 class="game-title">
+            <span class="title-math">∑</span>
+            <span class="title-text">MATHEMON</span>
+            <span class="title-math">∫</span>
+          </h1>
+          <p class="subtitle">Mathematiker-Kampfspiel</p>
+          <div class="title-formula">e<sup>iπ</sup> + 1 = 0</div>
+        </div>
+        <div class="menu-buttons">
+          <button class="chalk-btn primary" onclick="startMode('ai')">
+            <span class="btn-icon">⚔</span> vs KI
+          </button>
+          <button class="chalk-btn primary" onclick="startMode('pvp')">
+            <span class="btn-icon">👥</span> 2 Spieler
+          </button>
+        </div>
+        <div class="menu-doodles">
+          <span class="doodle d1">∂/∂x</span>
+          <span class="doodle d2">∇²</span>
+          <span class="doodle d3">∮</span>
+          <span class="doodle d4">ℝ</span>
+          <span class="doodle d5">∞</span>
+          <span class="doodle d6">√2</span>
+          <span class="doodle d7">Σ</span>
+          <span class="doodle d8">∏</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ SELECT SCREEN ═══════════ -->
+    <div id="select-screen" class="screen">
+      <h2 class="screen-title" id="select-title">Wähle deinen Mathematiker</h2>
+      <div class="fighter-grid" id="fighter-grid"></div>
+      <div class="select-footer">
+        <button class="chalk-btn small" onclick="goBackFromSelect()">← Zurück</button>
+      </div>
+    </div>
+
+    <!-- ═══════════ BATTLE SCREEN ═══════════ -->
+    <div id="battle-screen" class="screen">
+      <div class="battle-top-bar">
+        <button class="icon-btn" id="pause-btn" onclick="togglePause()" title="Pause">❚❚</button>
+      </div>
+
+      <div class="battle-area">
+        <!-- Player Side (Left) -->
+        <div class="fighter-display player-side" id="player-display">
+          <div class="fighter-name-plate" id="player-name"></div>
+          <div class="fighter-avatar" id="player-avatar"></div>
+          <div class="hp-container">
+            <div class="hp-bar-outer">
+              <div class="hp-bar-inner" id="player-hp-bar"></div>
+            </div>
+            <div class="hp-text" id="player-hp-text">120 / 120</div>
+          </div>
+          <div class="status-icons" id="player-status"></div>
+        </div>
+
+        <!-- VS Indicator -->
+        <div class="vs-indicator">
+          <span>VS</span>
+        </div>
+
+        <!-- Opponent Side (Right) -->
+        <div class="fighter-display opponent-side" id="opponent-display">
+          <div class="fighter-name-plate" id="opponent-name"></div>
+          <div class="fighter-avatar" id="opponent-avatar"></div>
+          <div class="hp-container">
+            <div class="hp-bar-outer">
+              <div class="hp-bar-inner" id="opponent-hp-bar"></div>
+            </div>
+            <div class="hp-text" id="opponent-hp-text">120 / 120</div>
+          </div>
+          <div class="status-icons" id="opponent-status"></div>
+        </div>
+      </div>
+
+      <!-- Battle Log -->
+      <div class="battle-log-container">
+        <div class="battle-log" id="battle-log"></div>
+      </div>
+
+      <!-- Action Panel -->
+      <div class="action-panel" id="action-panel">
+        <div class="turn-indicator" id="turn-indicator">Dein Zug!</div>
+        <div class="attack-grid" id="attack-grid"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════ RESULT SCREEN ═══════════ -->
+    <div id="result-screen" class="screen">
+      <div class="result-content">
+        <h2 class="result-title" id="result-title">Sieg!</h2>
+        <p class="result-subtitle" id="result-subtitle"></p>
+        <div class="result-buttons">
+          <button class="chalk-btn primary" onclick="restartGame()">
+            <span class="btn-icon">⚔</span> Neuer Kampf
+          </button>
+          <button class="chalk-btn" onclick="showScreen('menu')">
+            <span class="btn-icon">🏠</span> Hauptmenü
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════ PAUSE OVERLAY ═══════════ -->
+    <div class="pause-overlay" id="pause-overlay">
+      <div class="pause-menu">
+        <h2>⏸ Pause</h2>
+        <div class="pause-controls">
+          <div class="volume-control">
+            <label>🔊 Lautstärke</label>
+            <input type="range" id="volume-slider" min="0" max="100" value="50" oninput="setVolume(this.value)">
+            <span id="volume-value">50%</span>
+          </div>
+          <button class="chalk-btn" onclick="restartGame()">🔄 Neustart</button>
+          <button class="chalk-btn" onclick="showScreen('menu'); togglePause();">🏠 Hauptmenü</button>
+          <button class="chalk-btn accent" onclick="togglePause()">▶ Weiterspielen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hit/Heal Effects -->
+    <div class="effect-overlay" id="effect-overlay"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
