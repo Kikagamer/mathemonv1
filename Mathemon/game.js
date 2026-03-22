@@ -587,10 +587,23 @@ function buildFighterGrid() {
     // In PvP phase 2, disable the fighter already picked by player 1
     const isPickedByP1 = game.mode === 'pvp' && game.selectPhase === 2 && game.player && game.player.fighterId === f.id;
 
+    const typeIcon = { damage: '⚔', heal: '💚', defense: '🛡', status: '💫', special: '✨' };
+    const attacksHtml = f.attacks.map(a =>
+      `<div class="card-attack-item">
+        <span class="card-attack-icon">${typeIcon[a.type] || '⚔'}</span>
+        <span class="card-attack-name">${a.name}</span>
+        <span class="card-attack-desc">${a.desc}</span>
+      </div>`
+    ).join('');
+
     card.innerHTML = `
       <span class="card-symbol" style="color:${f.color}">${f.symbol}</span>
       <span class="card-name">${f.name}</span>
       <span class="card-era">${f.era}</span>
+      <div class="card-attacks">
+        <div class="card-attacks-label">Attacken</div>
+        ${attacksHtml}
+      </div>
     `;
 
     if (isPickedByP1) {

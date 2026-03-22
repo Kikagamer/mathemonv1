@@ -310,6 +310,49 @@ html, body {
   opacity: 0.5;
 }
 
+.fighter-card .card-attacks {
+  margin-top: 10px;
+  width: 100%;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 8px;
+}
+.fighter-card:hover .card-attacks {
+  display: flex;
+}
+.fighter-card .card-attacks-label {
+  font-family: var(--font-log);
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.5;
+  margin-bottom: 2px;
+}
+.fighter-card .card-attack-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  line-height: 1.3;
+}
+.fighter-card .card-attack-icon {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+}
+.fighter-card .card-attack-name {
+  font-weight: bold;
+  color: var(--accent-color, var(--chalk));
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.fighter-card .card-attack-desc {
+  opacity: 0.65;
+}
+
 .select-footer {
   margin-top: 25px;
 }
